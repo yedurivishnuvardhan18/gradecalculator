@@ -373,16 +373,16 @@ export function CourseCard({
   return (
     <Card
       className={cn(
-        "border-3 transition-all duration-300 hover:pop-shadow-lg hover:scale-[1.01] hover:-translate-y-1 rounded-3xl overflow-hidden bg-card/80 backdrop-blur-sm",
+        "animate-fade-in border-3 transition-all duration-300 hover:pop-shadow-lg rounded-3xl overflow-hidden bg-card/80 backdrop-blur-sm",
         popColors[index % popColors.length],
-        (course.wgp !== null || course.finalGradePoint !== null) && "pop-shadow animate-glow"
+        (course.wgp !== null || course.finalGradePoint !== null) && "pop-shadow"
       )}
     >
-      <CardHeader className={cn("pb-4 transition-all duration-300", headerColors[index % headerColors.length])}>
+      <CardHeader className={cn("pb-4", headerColors[index % headerColors.length])}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={cn("w-11 h-11 rounded-full flex items-center justify-center pop-shadow transition-all duration-300 hover:scale-110 hover:rotate-12", iconColors[index % iconColors.length])}>
-              <BookOpen className="w-5 h-5 text-white animate-float" />
+            <div className={cn("w-11 h-11 rounded-full flex items-center justify-center pop-shadow", iconColors[index % iconColors.length])}>
+              <BookOpen className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-bold">Course {index + 1}</h3>
           </div>

@@ -6,8 +6,6 @@ import { useState, useEffect, useRef } from "react";
 import { GradeBadge } from "./GradeBadge";
 import { exportResultsToPDF } from "@/utils/pdfExport";
 import confetti from "canvas-confetti";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 interface SGPASectionProps {
   courses: Course[];
@@ -22,7 +20,6 @@ interface SGPASectionProps {
 
 export function SGPASection({ courses, onShowCGPA, cgpaData }: SGPASectionProps) {
   const [showResult, setShowResult] = useState(false);
-  const [isCalculating, setIsCalculating] = useState(false);
   const hasTriggeredConfetti = useRef(false);
   
   const validCourses = courses.filter(c => c.finalGradePoint !== null && c.name.trim() !== '');
@@ -102,15 +99,8 @@ export function SGPASection({ courses, onShowCGPA, cgpaData }: SGPASectionProps)
     );
   }
 
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
-
   return (
-    <Card 
-      ref={ref}
-      className={`border-3 border-pop-green/40 rounded-3xl pop-shadow-lg overflow-hidden bg-card/80 backdrop-blur-sm transition-all duration-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
-    >
+    <Card className="animate-fade-in border-3 border-pop-green/40 rounded-3xl pop-shadow-lg overflow-hidden bg-card/80 backdrop-blur-sm">
       <CardHeader className="pb-4 bg-pop-green/10">
         <CardTitle className="flex items-center gap-3 text-base sm:text-lg">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-pop-green flex items-center justify-center flex-shrink-0 pop-shadow">
@@ -126,28 +116,12 @@ export function SGPASection({ courses, onShowCGPA, cgpaData }: SGPASectionProps)
               You have <span className="font-bold text-foreground bg-pop-green/20 px-2 py-0.5 rounded-full">{validCourses.length}</span> course(s) ready for SGPA calculation.
             </p>
             <Button 
-              onClick={async () => {
-                setIsCalculating(true);
-                // Simulate calculation delay for better UX
-                await new Promise(resolve => setTimeout(resolve, 800));
-                setShowResult(true);
-                setIsCalculating(false);
-              }}
+              onClick={() => setShowResult(true)} 
               size="lg"
-              disabled={isCalculating}
-              className="bg-pop-green hover:bg-pop-green/90 text-white font-bold rounded-full px-8 pop-shadow transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-xl group disabled:opacity-70 disabled:hover:scale-100"
+              className="bg-pop-green hover:bg-pop-green/90 text-white font-bold rounded-full px-8 pop-shadow transition-all duration-200 hover:scale-105 hover:-translate-y-0.5"
             >
-              {isCalculating ? (
-                <>
-                  <LoadingSpinner size="sm" className="!flex-row gap-2" />
-                  <span className="ml-2">Calculating...</span>
-                </>
-              ) : (
-                <>
-                  <Calculator className="w-5 h-5 mr-2 inline-block transition-transform duration-300 group-hover:rotate-12" />
-                  Calculate SGPA
-                </>
-              )}
+              <Calculator className="w-5 h-5 mr-2" />
+              Calculate SGPA
             </Button>
           </div>
         ) : (
@@ -209,10 +183,10 @@ export function SGPASection({ courses, onShowCGPA, cgpaData }: SGPASectionProps)
             </Card>
 
             {/* SGPA Result Display */}
-            <div className="flex flex-col items-center gap-4 sm:gap-5 p-6 sm:p-8 bg-gradient-to-br from-pop-green/10 to-pop-cyan/10 rounded-3xl border-3 border-pop-green/30 pop-shadow-lg animate-glow">
+            <div className="flex flex-col items-center gap-4 sm:gap-5 p-6 sm:p-8 bg-gradient-to-br from-pop-green/10 to-pop-cyan/10 rounded-3xl border-3 border-pop-green/30 pop-shadow-lg">
               <div className="text-center">
-                <div className="text-5xl sm:text-7xl font-black text-pop-green drop-shadow-md animate-bounce-in inline-block">{result?.sgpa.toFixed(2)}</div>
-                <div className="text-muted-foreground mt-2 text-sm font-medium animate-fade-in [animation-delay:0.3s] opacity-0 [animation-fill-mode:forwards]">Your SGPA for this semester</div>
+                <div className="text-5xl sm:text-7xl font-black text-pop-green drop-shadow-md animate-bounce-in">{result?.sgpa.toFixed(2)}</div>
+                <div className="text-muted-foreground mt-2 text-sm font-medium">Your SGPA for this semester</div>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-muted-foreground">
                 <span className="bg-card px-3 py-1.5 rounded-full border-2 border-foreground/10">
@@ -230,17 +204,17 @@ export function SGPASection({ courses, onShowCGPA, cgpaData }: SGPASectionProps)
                 variant="outline" 
                 onClick={onShowCGPA} 
                 size="lg"
-                className="w-full sm:w-auto sm:flex-1 rounded-full border-2 border-pop-orange font-bold text-pop-orange hover:bg-pop-orange hover:text-white transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-xl group"
+                className="w-full sm:w-auto sm:flex-1 rounded-full border-2 border-pop-orange font-bold text-pop-orange hover:bg-pop-orange hover:text-white transition-all duration-200 hover:scale-[1.02]"
               >
-                <TrendingUp className="w-5 h-5 mr-2 inline-block transition-transform duration-300 group-hover:scale-125" />
+                <TrendingUp className="w-5 h-5 mr-2" />
                 Calculate CGPA (Optional)
               </Button>
               <Button 
                 onClick={handleDownloadPDF}
                 size="lg"
-                className="w-full sm:w-auto sm:flex-1 bg-primary hover:bg-primary/90 rounded-full font-bold pop-shadow transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-xl group"
+                className="w-full sm:w-auto sm:flex-1 bg-primary hover:bg-primary/90 rounded-full font-bold pop-shadow transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5"
               >
-                <Download className="w-5 h-5 mr-2 inline-block transition-transform duration-300 group-hover:rotate-12" />
+                <Download className="w-5 h-5 mr-2" />
                 Download PDF
               </Button>
             </div>

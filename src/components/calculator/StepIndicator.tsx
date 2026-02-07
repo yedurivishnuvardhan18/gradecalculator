@@ -27,21 +27,18 @@ export function StepIndicator({ currentStep, completedSteps }: StepIndicatorProp
               <div className="flex flex-col items-center">
                 <div
                   className={cn(
-                    "w-10 h-10 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-500 border-3",
+                    "w-10 h-10 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-300 border-3",
                     isCompleted
-                      ? "bg-accent text-white border-accent pop-shadow animate-zoom-in hover:scale-110"
+                      ? "bg-accent text-white border-accent pop-shadow"
                       : isCurrent
-                      ? cn(step.color, "text-white border-foreground/20 pop-shadow animate-bounce-in hover:scale-110 animate-glow")
-                      : "bg-muted text-muted-foreground border-foreground/10 hover:scale-105"
+                      ? cn(step.color, "text-white border-foreground/20 pop-shadow animate-bounce-in")
+                      : "bg-muted text-muted-foreground border-foreground/10"
                   )}
                 >
                   {isCompleted ? (
-                    <Check className="w-5 h-5 sm:w-7 sm:h-7 stroke-[3] animate-zoom-in" />
+                    <Check className="w-5 h-5 sm:w-7 sm:h-7 stroke-[3]" />
                   ) : (
-                    <Icon className={cn(
-                      "w-4 h-4 sm:w-6 sm:h-6 transition-transform duration-300",
-                      isCurrent && "animate-bounce-subtle"
-                    )} />
+                    <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
                   )}
                 </div>
                 <span
@@ -58,9 +55,9 @@ export function StepIndicator({ currentStep, completedSteps }: StepIndicatorProp
               {index < steps.length - 1 && (
                 <div
                   className={cn(
-                    "w-6 sm:w-16 md:w-24 h-1 sm:h-1.5 mx-1 sm:mx-3 rounded-full transition-all duration-500",
+                    "w-6 sm:w-16 md:w-24 h-1 sm:h-1.5 mx-1 sm:mx-3 rounded-full transition-all duration-300",
                     completedSteps.includes(step.id) 
-                      ? "bg-accent animate-slide-in-right" 
+                      ? "bg-accent" 
                       : "bg-foreground/10"
                   )}
                   style={{

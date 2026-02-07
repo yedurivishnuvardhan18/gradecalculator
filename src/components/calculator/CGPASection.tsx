@@ -7,8 +7,6 @@ import { TrendingUp, Calculator, ArrowRight, Download } from "lucide-react";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { exportResultsToPDF } from "@/utils/pdfExport";
 import confetti from "canvas-confetti";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 interface CGPASectionProps {
   currentSGPA: number;
@@ -21,7 +19,6 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
   const [previousCGPA, setPreviousCGPA] = useState<string>('');
   const [previousCredits, setPreviousCredits] = useState<string>('');
   const [showResult, setShowResult] = useState(false);
-  const [isCalculating, setIsCalculating] = useState(false);
   const hasTriggeredConfetti = useRef(false);
 
   const canCalculate = previousCGPA !== '' && previousCredits !== '' && 
@@ -113,15 +110,8 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
     });
   };
 
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
-
   return (
-    <Card 
-      ref={ref}
-      className={`border-3 border-pop-orange/40 rounded-3xl pop-shadow-lg overflow-hidden bg-card/80 backdrop-blur-sm transition-all duration-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
-    >
+    <Card className="animate-fade-in border-3 border-pop-orange/40 rounded-3xl pop-shadow-lg overflow-hidden bg-card/80 backdrop-blur-sm">
       <CardHeader className="pb-4 bg-pop-orange/10">
         <CardTitle className="flex items-center gap-3 text-base sm:text-lg">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-pop-orange flex items-center justify-center flex-shrink-0 pop-shadow">
@@ -152,7 +142,7 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
                 setPreviousCGPA(e.target.value);
                 setShowResult(false);
               }}
-              className="bg-card rounded-xl border-2 border-foreground/10 focus:border-pop-orange h-12 transition-all duration-300 focus:scale-[1.02] focus:shadow-lg"
+              className="bg-card rounded-xl border-2 border-foreground/10 focus:border-pop-orange h-12"
             />
           </div>
           <div className="space-y-2">
@@ -168,7 +158,7 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
                 setPreviousCredits(e.target.value);
                 setShowResult(false);
               }}
-              className="bg-card rounded-xl border-2 border-foreground/10 focus:border-pop-orange h-12 transition-all duration-300 focus:scale-[1.02] focus:shadow-lg"
+              className="bg-card rounded-xl border-2 border-foreground/10 focus:border-pop-orange h-12"
             />
           </div>
         </div>
@@ -190,28 +180,12 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
         {!showResult && (
           <div className="text-center pt-2">
             <Button 
-              onClick={async () => {
-                if (!canCalculate) return;
-                setIsCalculating(true);
-                // Simulate calculation delay for better UX
-                await new Promise(resolve => setTimeout(resolve, 800));
-                setShowResult(true);
-                setIsCalculating(false);
-              }}
-              disabled={!canCalculate || isCalculating}
-              className="bg-pop-orange hover:bg-pop-orange/90 text-white font-bold rounded-full px-8 pop-shadow transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-xl disabled:opacity-50 disabled:hover:scale-100 disabled:hover:translate-y-0 group"
+              onClick={() => setShowResult(true)} 
+              disabled={!canCalculate}
+              className="bg-pop-orange hover:bg-pop-orange/90 text-white font-bold rounded-full px-8 pop-shadow transition-all duration-200 hover:scale-105 hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:scale-100"
             >
-              {isCalculating ? (
-                <>
-                  <LoadingSpinner size="sm" className="!flex-row gap-2" />
-                  <span className="ml-2">Calculating...</span>
-                </>
-              ) : (
-                <>
-                  <Calculator className="w-5 h-5 mr-2 inline-block transition-transform duration-300 group-hover:rotate-12" />
-                  Calculate New CGPA
-                </>
-              )}
+              <Calculator className="w-5 h-5 mr-2" />
+              Calculate New CGPA
             </Button>
           </div>
         )}
@@ -274,9 +248,9 @@ export function CGPASection({ currentSGPA, currentCredits, courses, onCGPACalcul
               <Button 
                 onClick={handleDownloadPDF}
                 size="lg"
-                className="w-full sm:w-auto bg-pop-orange hover:bg-pop-orange/90 rounded-full font-bold pop-shadow transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-xl group"
+                className="w-full sm:w-auto bg-pop-orange hover:bg-pop-orange/90 rounded-full font-bold pop-shadow transition-all duration-200 hover:scale-105 hover:-translate-y-0.5"
               >
-                <Download className="w-5 h-5 mr-2 inline-block transition-transform duration-300 group-hover:rotate-12" />
+                <Download className="w-5 h-5 mr-2" />
                 Download Complete Report (PDF)
               </Button>
             </div>
