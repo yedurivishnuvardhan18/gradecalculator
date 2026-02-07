@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pop Art / Abstract Design System - Playful, Creative, Energetic
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Modern Professional Color Scheme - Blue/Teal with Slate */
+    /* Primary: Deep Blue/Indigo - Professional and trustworthy */
+    /* Secondary: Teal/Cyan - Modern and fresh */
+    /* Background: Light slate with blue tint */
+    
+    --background: 220 20% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - Deep Blue/Indigo */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Teal */
+    --secondary: 173 80% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Teal */
+    --accent: 173 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 1rem;
+
+    /* Theme Colors - Modern blue/teal palette */
+    --pop-pink: 221 83% 53%;
+    --pop-yellow: 173 80% 40%;
+    --pop-cyan: 173 80% 40%;
+    --pop-purple: 221 83% 48%;
+    --pop-orange: 221 83% 58%;
+    --pop-green: 173 75% 45%;
+
+    /* Grade colors - Vibrant and clear */
+    --grade-o: 145 85% 42%;
+    --grade-a-plus: 165 80% 42%;
+    --grade-a: 180 100% 40%;
+    --grade-b-plus: 221 83% 53%;
+    --grade-b: 221 83% 48%;
+    --grade-c: 32 100% 50%;
+    --grade-p: 173 80% 40%;
+    --grade-f: 0 84% 60%;
+
+    /* Gradients - Modern blue/teal */
+    --gradient-purple: linear-gradient(135deg, hsl(221 83% 53% / 0.15), hsl(221 83% 48% / 0.15));
+    --gradient-blue: linear-gradient(135deg, hsl(173 80% 40% / 0.15), hsl(173 75% 45% / 0.15));
+    --gradient-green: linear-gradient(135deg, hsl(173 75% 45% / 0.15), hsl(173 80% 40% / 0.15));
+    --gradient-orange: linear-gradient(135deg, hsl(221 83% 48% / 0.15), hsl(221 83% 58% / 0.15));
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 47% 15%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 47% 12%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 221 83% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 173 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 173 80% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 221 83% 60%;
+    
+    --sidebar-background: 222 47% 12%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 221 83% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 221 83% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-purple {
+    background: var(--gradient-purple);
+  }
+  .gradient-blue {
+    background: var(--gradient-blue);
+  }
+  .gradient-green {
+    background: var(--gradient-green);
+  }
+  .gradient-orange {
+    background: var(--gradient-orange);
+  }
+  
+  /* Pop Art Utilities */
+  .pop-border {
+    @apply border-[3px] border-foreground/80;
+  }
+  
+  .pop-shadow {
+    box-shadow: 4px 4px 0 hsl(var(--foreground) / 0.2);
+  }
+  
+  .pop-shadow-lg {
+    box-shadow: 6px 6px 0 hsl(var(--foreground) / 0.2);
+  }
+
+  .pop-gradient-pink {
+    background: linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 48%));
+  }
+
+  .pop-gradient-cyan {
+    background: linear-gradient(135deg, hsl(173 80% 40%), hsl(173 75% 45%));
+  }
+
+  .pop-gradient-yellow {
+    background: linear-gradient(135deg, hsl(173 80% 40%), hsl(173 75% 45%));
+  }
+
+  .pop-gradient-green {
+    background: linear-gradient(135deg, hsl(173 75% 45%), hsl(173 80% 40%));
+  }
+
+  .pop-gradient-purple {
+    background: linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 58%));
+  }
+
+  .pop-gradient-orange {
+    background: linear-gradient(135deg, hsl(221 83% 48%), hsl(221 83% 58%));
+  }
+
+  /* Bento Card Utilities */
+  .bento-card {
+    @apply bg-white rounded-3xl shadow-sm border border-border/50 transition-all duration-300;
+  }
+
+  .bento-card-hover {
+    @apply hover:shadow-lg hover:scale-[1.02] hover:border-primary/20;
+  }
+
+  .bento-gradient {
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.1), hsl(220 60% 15% / 0.05));
+  }
+
+  .bento-accent-text {
+    @apply text-primary font-semibold;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion for accessibility and performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
